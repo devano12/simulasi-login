@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulasi Login (DEMO KULIAH)</title>
+  <style>
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:#f6f7fb;margin:0
+    }
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px
+    }
+    .card{
+      background:#fff;
+      border:1px solid #e6e8ef;
+      border-radius:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.06);
+      max-width:420px;
+      width:100%;
+      padding:22px
+    }
+    label{
+      display:block;
+      font-size:13px;
+      margin:10px 0 6px;
+      color:#111827
+    }
+    input{
+      width:100%;
+      padding:12px;
+      border:1px solid #d1d5db;
+      border-radius:12px;
+      font-size:14px;
+      outline:none
+    }
+    button{
+      width:100%;
+      margin-top:14px;
+      padding:12px;
+      border:0;
+      border-radius:12px;
+      background:#111827;
+      color:#fff;
+      font-size:14px;
+      cursor:pointer
+    }
+    .hr{height:1px;background:#eef0f6;margin:16px 0}
+    .out{
+      background:#0b1220;
+      color:#e5e7eb;
+      border-radius:12px;
+      padding:12px;
+      font-family:monospace;
+      font-size:12px;
+      white-space:pre-wrap
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="card">
+    <h1>UNIVERSITAS IZIN TAMPIL</h1>
+    <p>LOGIN</p>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" placeholder="mahasiswa@kampus.ac.id" required>
+
+      <label>Password</label>
+      <input id="password" type="password" placeholder="********" required>
+
+      <button type="submit">Masuk</button>
+    </form>
+
+    <div class="hr"></div>
+
+    <div>Output pembajak:</div>
+    <div id="output" class="out">Belum ada aktivitas.</div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const out = document.getElementById('output');
+
+  function maskEmail(email) {
+    const parts = email.split("@");
+    if (parts.length !== 2) return email;
+    return parts[0][0] + "***@" + parts[1];
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const emailRaw = document.getElementById('email').value.trim();
+    const passRaw = document.getElementById('password').value;
+
+    const demoLog = {
+      waktu: new Date().toLocaleString(),
+
+      
+      email_asli: emailRaw,
+      password_asli: passRaw,
+      status: "DATA LOGIN"
+    };
+
+    out.textContent = JSON.stringify(demoLog, null, 2);
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
